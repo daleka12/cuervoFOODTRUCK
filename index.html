@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Cuervo Food Truck</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Babel for in-browser JSX compilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-neutral-950">
+    <div id="root"></div>
+
+    <script type="text/babel" data-type="module">
+        import React from 'https://esm.sh/react@18';
+        import { createRoot } from 'https://esm.sh/react-dom@18/client';
+        import { Instagram, Phone, MapPin, ChevronRight, Utensils, CalendarCheck, Bird, Compass, Volume2, VolumeX } from 'https://esm.sh/lucide-react@0.292.0';
+
+        function App() {
+            const [isPlaying, setIsPlaying] = React.useState(false);
+            const audioRef = React.useRef(null);
+
+            const toggleAudio = () => {
+                if (isPlaying) {
+                    audioRef.current.pause();
+                } else {
+                    audioRef.current.play();
+                }
+                setIsPlaying(!isPlaying);
+            };
+
+            return (
+                <div className="min-h-screen text-neutral-200 font-sans selection:bg-red-900 selection:text-white relative">
+
+                    {/* Audio Player */}
+                    <audio ref={audioRef} loop>
+                        <source src="hard_rock.mp3" type="audio/mpeg" />
+                        Tu navegador no soporta el elemento de audio.
+                    </audio>
+
+                    {/* Botón flotante para música */}
+                    <button
+                        onClick={toggleAudio}
+                        className="fixed bottom-6 left-6 z-[60] bg-neutral-900/90 hover:bg-red-800 backdrop-blur-sm text-white p-4 rounded-full shadow-[0_0_15px_rgba(185,28,28,0.4)] transition-all border border-red-900 focus:outline-none flex items-center justify-center hover:scale-110"
+                        title={isPlaying ? "Pausar música" : "Reproducir música"}
+                    >
+                        {isPlaying ? <Volume2 className="w-6 h-6 text-red-500" /> : <VolumeX className="w-6 h-6 text-neutral-400" />}
+                    </button>
+
+                    {/* Tipografías estilo Nórdico/Celta */}
+                    <style>
+                        {`
+                            @import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+                            .font-sans {
+                                font-family: 'Crimson Text', serif !important;
+                            }
+
+                            .font-serif {
+                                font-family: 'Uncial Antiqua', cursive !important;
+                            }
+                        `}
+                    </style>
+
+                    {/* Fixed Background Image */}
+                    <div className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url('photo_2026-05-18_21-41-34.jpg')` }}>
+                        {/* Overlay oscuro para garantizar la legibilidad del texto */}
+                        <div className="absolute inset-0 bg-neutral-950/80"></div>
+                    </div>
+
+                    {/* Navigation */}
+                    <nav className="fixed w-full z-50 bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center h-20">
+                                <div className="flex items-center gap-2">
+                                    <Bird className="text-red-700 w-8 h-8" />
+                                    <span className="font-serif font-bold text-2xl tracking-widest text-red-700 uppercase">
+                                        El Cuervo
+                                    </span>
+                                </div>
+                                <div className="hidden md:flex space-x-8">
+                                    <a href="#nosotros" className="text-neutral-300 hover:text-red-500 transition-colors uppercase tracking-wider text-sm font-semibold">Nosotros</a>
+                                    <a href="#menu" className="text-neutral-300 hover:text-red-500 transition-colors uppercase tracking-wider text-sm font-semibold">Menú</a>
+                                    <a href="#eventos" className="text-neutral-300 hover:text-red-500 transition-colors uppercase tracking-wider text-sm font-semibold">Eventos</a>
+                                    <a href="#contacto" className="text-neutral-300 hover:text-red-500 transition-colors uppercase tracking-wider text-sm font-semibold">Contacto</a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden border-b border-neutral-900/50 bg-neutral-950/40 backdrop-blur-sm">
+                        <div className="absolute inset-0 z-0 opacity-30">
+                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-red-900/50 via-transparent to-transparent">
+                            </div>
+                        </div>
+
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                            <div className="flex justify-center mb-6 opacity-80">
+                                <Compass className="w-16 h-16 text-red-800 animate-[spin_60s_linear_infinite]" />
+                            </div>
+                            <h1 className="text-5xl md:text-7xl font-serif font-black tracking-tighter text-white mb-6 uppercase drop-shadow-lg">
+                                El Auténtico <br /><span className="text-red-700">Sabor Callejero</span>
+                            </h1>
+                            <p className="mt-4 text-xl md:text-2xl text-neutral-300 max-w-3xl mx-auto mb-10 font-light drop-shadow-md">
+                                Cocinamos con fuego y alma. Buscanos en las mejores ferias o llevá nuestro colectivo a tu próximo
+                                evento.
+                            </p>
+                            <div className="flex flex-col sm:flex-row justify-center gap-4">
+                                <a href="#menu" className="bg-red-800 hover:bg-red-700 text-white px-8 py-4 rounded-sm font-bold uppercase tracking-widest transition-all shadow-[0_0_15px_rgba(185,28,28,0.5)] flex items-center justify-center gap-2">
+                                    Ver Menú
+                                    <Utensils className="w-5 h-5" />
+                                </a>
+                                <a href="#eventos" className="border border-red-800 text-red-500 hover:bg-red-950/50 backdrop-blur-sm px-8 py-4 rounded-sm font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2">
+                                    Contrataciones
+                                    <CalendarCheck className="w-5 h-5" />
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Quiénes Somos Section */}
+                    <section id="nosotros" className="py-20 bg-neutral-950/60 backdrop-blur-sm border-b border-neutral-900/50">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="grid md:grid-cols-2 gap-12 items-center">
+                                <div className="order-2 md:order-1 relative">
+                                    <div className="aspect-[4/3] rounded-sm overflow-hidden border border-neutral-800 shadow-2xl">
+                                        <img src="nosotros.jpg" alt="Equipo de El Cuervo"
+                                            className="w-full h-full object-cover" onError={(e)=> {
+                                                e.target.onerror = null;
+                                                e.target.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23171717" /><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="serif" font-size="18" fill="%23737373">[Imagen del Equipo]</text></svg>`;
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="order-1 md:order-2 bg-neutral-950/40 p-8 rounded-sm backdrop-blur-md border border-neutral-900/50">
+                                    <h2 className="text-3xl md:text-5xl font-serif font-bold text-white uppercase tracking-widest mb-6 drop-shadow-md">
+                                        Quiénes Somos</h2>
+                                    <div className="h-1 w-16 bg-red-700 mb-8 rounded-full shadow-[0_0_10px_rgba(185,28,28,0.8)]"></div>
+                                    <p className="text-neutral-200 text-xl md:text-2xl font-light leading-relaxed border-l-2 border-red-700 pl-6 py-2 drop-shadow-md">
+                                        "Llevamos el espíritu del cuervo a cada rincón de Argentina. No somos solo cocineros, somos los
+                                        heraldos del sabor salvaje."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Menu Section */}
+                    <section id="menu" className="py-20 bg-neutral-900/50 backdrop-blur-sm border-b border-neutral-800/50">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-16">
+                                <h2 className="text-3xl md:text-5xl font-serif font-bold text-white uppercase tracking-widest mb-4 drop-shadow-md">
+                                    Nuestro Menú</h2>
+                                <div className="h-1 w-24 bg-red-700 mx-auto rounded-full shadow-[0_0_10px_rgba(185,28,28,0.8)]"></div>
+                            </div>
+
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                                {/* Tacos Card */}
+                                <div className="bg-neutral-950/80 backdrop-blur-md border border-neutral-800 rounded-sm shadow-xl relative overflow-hidden group hover:border-red-900 transition-colors flex flex-col">
+                                    <div className="absolute top-0 right-0 w-32 h-32 bg-red-900/10 rounded-bl-full z-0 group-hover:bg-red-900/20 transition-colors pointer-events-none"></div>
+                                    <div className="h-48 w-full overflow-hidden border-b border-neutral-800 relative z-10">
+                                        <img src="img_tacos.jpg" alt="Tacos" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                    </div>
+                                    <div className="p-8 flex-1 flex flex-col relative z-10">
+                                        <div className="flex justify-between items-start mb-6">
+                                        <h3 className="text-3xl font-serif font-bold text-red-600 uppercase tracking-wider drop-shadow-sm">
+                                            Tacos</h3>
+                                        <span className="text-2xl font-bold text-white drop-shadow-md">$15.000</span>
+                                    </div>
+                                    <div className="mb-6">
+                                        <h4 className="text-neutral-400 uppercase tracking-widest text-sm mb-3 font-bold border-b border-neutral-800 pb-2">
+                                            Variedades</h4>
+                                        <ul className="space-y-3">
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Birria
+                                            </li>
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Pollo
+                                            </li>
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Carne de Res
+                                            </li>
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Verduras Salteadas
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <p className="text-neutral-300 italic mt-4 text-sm bg-neutral-900/50 p-3 border-l-2 border-red-700">
+                                        * Incluye aderezos varios a elección.
+                                    </p>
+                                    </div>
+                                </div>
+
+                                {/* Pizzas Card */}
+                                <div className="bg-neutral-950/80 backdrop-blur-md border border-neutral-800 rounded-sm shadow-xl relative overflow-hidden group hover:border-red-900 transition-colors flex flex-col">
+                                    <div className="absolute top-0 right-0 w-32 h-32 bg-red-900/10 rounded-bl-full z-0 group-hover:bg-red-900/20 transition-colors pointer-events-none"></div>
+                                    <div className="h-48 w-full overflow-hidden border-b border-neutral-800 relative z-10">
+                                        <img src="img_pizza.jpg" alt="Pizzas" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                    </div>
+                                    <div className="p-8 flex-1 flex flex-col relative z-10">
+                                        <div className="flex justify-between items-start mb-6">
+                                        <h3 className="text-3xl font-serif font-bold text-red-600 uppercase tracking-wider drop-shadow-sm">
+                                            Pizzas</h3>
+                                        <span className="text-2xl font-bold text-white drop-shadow-md">$5.000</span>
+                                    </div>
+                                    <div className="mb-6">
+                                        <h4 className="text-neutral-400 uppercase tracking-widest text-sm mb-3 font-bold border-b border-neutral-800 pb-2">
+                                            Variedades</h4>
+                                        <ul className="space-y-3">
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Salchicha
+                                            </li>
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Salame
+                                            </li>
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Jamón
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div className="absolute bottom-6 right-6 opacity-10 pointer-events-none">
+                                        <Bird className="w-24 h-24" />
+                                    </div>
+                                    </div>
+                                </div>
+
+                                {/* Focaccias Card */}
+                                <div className="bg-neutral-950/80 backdrop-blur-md border border-neutral-800 rounded-sm shadow-xl relative overflow-hidden group hover:border-red-900 transition-colors flex flex-col">
+                                    <div className="absolute top-0 right-0 w-32 h-32 bg-red-900/10 rounded-bl-full z-0 group-hover:bg-red-900/20 transition-colors pointer-events-none"></div>
+                                    <div className="h-48 w-full overflow-hidden border-b border-neutral-800 relative z-10">
+                                        <img src="img_focaccia.jpg" alt="Focaccias Rellenas" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                    </div>
+                                    <div className="p-8 flex-1 flex flex-col relative z-10">
+                                        <div className="flex justify-between items-start mb-6">
+                                        <h3 className="text-2xl font-serif font-bold text-red-600 uppercase tracking-wider drop-shadow-sm">
+                                            Focaccias Rellenas</h3>
+                                        <span className="text-2xl font-bold text-white drop-shadow-md">$10.000</span>
+                                    </div>
+                                    <div className="mb-6">
+                                        <h4 className="text-neutral-400 uppercase tracking-widest text-sm mb-3 font-bold border-b border-neutral-800 pb-2">
+                                            Variedades</h4>
+                                        <ul className="space-y-3">
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Pernil de cerdo desmechado
+                                            </li>
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Carne de Res desmechada
+                                            </li>
+                                            <li className="flex items-center gap-2 text-neutral-200 text-lg">
+                                                <ChevronRight className="w-4 h-4 text-red-700" /> Jamón y Queso
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div className="absolute bottom-6 right-6 opacity-10 pointer-events-none">
+                                        <Bird className="w-24 h-24" />
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Events / Hire Us Section */}
+                    <section id="eventos" className="py-20 relative bg-neutral-950/30 backdrop-blur-sm">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="bg-neutral-900/80 backdrop-blur-md rounded-lg overflow-hidden border border-neutral-800 grid md:grid-cols-2 shadow-2xl">
+                                <div className="p-10 md:p-16 flex flex-col justify-center relative">
+                                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-800 to-transparent"></div>
+                                    <h2 className="text-3xl md:text-4xl font-serif font-bold text-white uppercase tracking-widest mb-6 drop-shadow-md">
+                                        Llevamos el Food Truck a tu evento
+                                    </h2>
+                                    <p className="text-neutral-300 text-lg mb-6 leading-relaxed">
+                                        ¿Estás organizando una feria, un festival, un cumpleaños o un evento corporativo? Hacé que tu
+                                        evento sea inolvidable con la propuesta de <strong className="text-white">El Cuervo</strong>.
+                                    </p>
+                                    <p className="text-neutral-300 text-lg mb-8 leading-relaxed">
+                                        Llevamos nuestro característico colectivo negro, armado y equipado con todo lo necesario para
+                                        brindar el mejor servicio de comidas rápidas con un estilo único.
+                                    </p>
+                                    <a href="https://wa.me/5493837692370" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-white text-neutral-950 hover:bg-neutral-200 px-6 py-3 rounded-sm font-bold uppercase tracking-widest w-max transition-colors">
+                                        Consultar Disponibilidad
+                                        <Phone className="w-4 h-4" />
+                                    </a>
+                                </div>
+
+                                <div className="relative overflow-hidden min-h-[400px] h-full grid grid-rows-2">
+                                    <img src="colectivo_noche.jpg" alt="Colectivo en Evento"
+                                        className="w-full h-full object-cover" onError={(e)=> {
+                                            e.target.onerror = null;
+                                            e.target.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23171717" /><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="serif" font-size="18" fill="%23737373">[Imagen del Evento]</text></svg>`;
+                                        }}
+                                    />
+                                    <img src="evento_nuevo.jpg" alt="Cocinando en el Food Truck"
+                                        className="w-full h-full object-cover border-t border-neutral-800" onError={(e)=> {
+                                            e.target.onerror = null;
+                                            e.target.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23171717" /><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="serif" font-size="18" fill="%23737373">[Imagen del Evento]</text></svg>`;
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer / Contact */}
+                    <footer id="contacto" className="bg-black/90 backdrop-blur-md pt-16 pb-8 border-t border-neutral-900">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="grid md:grid-cols-3 gap-12 mb-12">
+                                <div>
+                                    <div className="flex items-center gap-2 mb-6">
+                                        <Bird className="text-red-700 w-8 h-8" />
+                                        <span className="font-serif font-bold text-2xl tracking-widest text-white uppercase drop-shadow-md">
+                                            El Cuervo
+                                        </span>
+                                    </div>
+                                    <p className="text-neutral-400">
+                                        Llevamos el espíritu del cuervo a cada rincón de Argentina. Heraldos del sabor salvaje en un
+                                        colectivo que no pasa desapercibido.
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <h4 className="text-white font-bold uppercase tracking-widest mb-6 drop-shadow-md">Contacto</h4>
+                                    <ul className="space-y-4">
+                                        <li>
+                                            <a href="https://wa.me/5493837692370" className="flex items-center gap-3 text-neutral-400 hover:text-red-500 transition-colors">
+                                                <Phone className="w-5 h-5" />
+                                                <span>Cel: 3837692370</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://instagram.com/el_cuervo_food_truck" target="_blank" rel="noreferrer" className="flex items-center gap-3 text-neutral-400 hover:text-red-500 transition-colors">
+                                                <Instagram className="w-5 h-5" />
+                                                <span>@el_cuervo_food_truck</span>
+                                            </a>
+                                        </li>
+                                        <li className="flex items-center gap-3 text-neutral-400">
+                                            <MapPin className="w-5 h-5" />
+                                            <span>Tinogasta, Catamarca & Alrededores</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h4 className="text-white font-bold uppercase tracking-widest mb-6 drop-shadow-md">Horarios</h4>
+                                    <p className="text-neutral-400 mb-2">
+                                        Trabajamos en ferias y eventos especiales.
+                                    </p>
+                                    <p className="text-neutral-500 text-sm italic">
+                                        Seguinos en Instagram para saber dónde estaremos estacionados este fin de semana.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="pt-8 border-t border-neutral-900 text-center text-neutral-600 text-sm">
+                                <p>&copy; {new Date().getFullYear()} El Cuervo Food Truck. Todos los derechos reservados.</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
